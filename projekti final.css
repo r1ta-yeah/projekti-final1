@@ -1,0 +1,143 @@
+:root { --main: #c40000; --bg: #f5f5f5; --txt: #222; }
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--txt); transition: 0.3s; scroll-behavior: smooth; }
+.dark { --bg: #121212; --txt: #eee; }
+
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+
+/* Header */
+.header { background: var(--main); color: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.header-content { display: flex; justify-content: space-between; align-items: center; padding: 10px; }
+nav a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; font-size: 0.9rem; }
+.header-tools input { padding: 8px 15px; border-radius: 20px; border: none; outline: none; }
+
+/* Hero */
+.hero { height: 300px; background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000'); background-size: cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+
+/* Filtrat */
+.filter-wrapper { display: flex; gap: 10px; overflow-x: auto; padding: 20px 0; scrollbar-width: none; }
+.filter-btn { padding: 10px 20px; border-radius: 25px; border: 2px solid var(--main); background: white; cursor: pointer; font-weight: bold; white-space: nowrap; transition: 0.3s; }
+.filter-btn.active { background: var(--main); color: white; }
+
+/* Produktet */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+.product-card { background: white; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); color: #333; transition: 0.3s; }
+.product-card:hover { transform: translateY(-5px); }
+.product-card h3 { font-size: 1rem; margin: 10px 0; }
+.product-card button { width: 100%; background: var(--main); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+/* Shporta */
+.cart-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); color: #333; margin-top: 40px; }
+#cartItems { list-style: none; padding: 0; }
+#cartItems li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+.cart-btns { display: flex; gap: 10px; margin-top: 15px; }
+.buy-btn { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; flex: 2; font-weight: bold; }
+.del-btn { background: #666; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; flex: 1; }
+
+/* Map */
+.map-container iframe { width: 100%; height: 350px; border: 0; border-radius: 15px; margin-top: 20px; }
+
+/* Modal */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; }
+.modal.show { display: flex; }
+.modal-content { background: white; padding: 30px; border-radius: 15px; width: 320px; text-align: center; color: #333; max-height: 80vh; overflow-y: auto; }
+/* Rregullimi i Grid-it dhe Kartelave */
+.product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Kolona më të ngushta */
+    gap: 15px; 
+}
+
+.product-card { 
+    background: white; 
+    padding: 10px; /* Më pak hapësirë rreth e rrotull */
+    border-radius: 12px; 
+    text-align: center; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between;
+    height: 280px; /* Lartësi fikse për të gjitha kartelat */
+}
+
+/* KËTU ËSHTË NDRYSHIMI KRYESOR PËR FOTOT */
+.product-card img { 
+    width: 100%; 
+    height: 100px; /* Lartësi e vogël dhe fikse */
+    object-fit: contain; /* E mban foton brenda kornizës pa e prerë ose deformuar */
+    margin-bottom: 8px;
+    background: #fdfdfd; 
+    border-radius: 8px;
+}
+
+.product-card h3 { 
+    font-size: 0.9rem; /* Tekst më i vogël për emrin */
+    margin: 5px 0;
+    height: 40px; /* Hapësirë fikse për emrin që butonat të rreshtohen drejt */
+    overflow: hidden;
+}
+
+.product-card p { 
+    color: var(--main); 
+    font-weight: bold; 
+    font-size: 1rem; 
+    margin: 5px 0; 
+}
+
+.product-card button { 
+    padding: 8px; 
+    font-size: 0.85rem; 
+}
+/* --- RESPONSIVENESS --- */
+
+/* 1. TABLETAT (Ekranet nën 992px) */
+@media (max-width: 992px) {
+    .container { max-width: 95%; }
+    .hero h2 { font-size: 2rem; }
+    .product-grid { 
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+    }
+}
+
+/* 2. TELEFONAT (Ekranet nën 600px) */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column; /* Elementet dalin njëri nën tjetrin */
+        gap: 10px;
+    }
+    
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero { height: 200px; }
+    .hero h2 { font-size: 1.5rem; }
+
+    /* Në telefon shfaqim 2 produkte për rresht që të mos bëhen shumë të vogla */
+    .product-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+
+    .product-card { height: 260px; padding: 8px; }
+    .product-card img { height: 80px; }
+
+    .filter-wrapper {
+        justify-content: flex-start; /* Mundëson scroll-in anash në telefon */
+        padding-bottom: 10px;
+    }
+}
+
+/* 3. TV DHE EKRANET E MËDHA (Mbi 1600px) */
+@media (min-width: 1600px) {
+    .container { max-width: 1400px; }
+    .product-grid { 
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+        gap: 30px;
+    }
+    .hero { height: 450px; }
+    .hero h2 { font-size: 4rem; }
+    body { font-size: 1.2rem; }
+}

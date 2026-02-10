@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Rita | Final Project 2026</title>
+    <link rel="stylesheet" href="projekti final.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <h1 class="logo">Market Rita</h1>
+        <div class="header-tools">
+            <input type="text" id="searchInput" placeholder="Kërko produktin..." onkeyup="searchProducts()">
+            <button onclick="toggleTheme()" class="icon-btn">🌓</button>
+        </div>
+        <nav>
+            <a href="#home">Ballina</a>
+            <a href="history2.html">Historia</a>
+            <a href="#products">Produktet</a>
+            <a href="#cart">Shporta</a>
+            <a href="#location">Lokacioni</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-box">
+        <h2>Mirë se vini në Market Rita</h2>
+        <p>I freskët • Lokal • I besueshëm</p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="filter-wrapper">
+        <button class="filter-btn active" onclick="filterCategory('all')">Të gjitha</button>
+        <button class="filter-btn" onclick="filterCategory('bread')">🍞 Bukë</button>
+        <button class="filter-btn" onclick="filterCategory('milk')">🥛 Qumësht</button>
+        <button class="filter-btn" onclick="filterCategory('drinks')">🥤 Pije</button>
+        <button class="filter-btn" onclick="filterCategory('chips')">🍟 Qips</button>
+        <button class="filter-btn" onclick="filterCategory('sweets')">🍫 Qokollada</button>
+        <button class="filter-btn" onclick="filterCategory('detergent')">🧼 Higjiena</button>
+    </div>
+</section>
+
+<section class="container" id="products">
+    <div class="product-grid" id="productGrid">
+        
+        <div class="product-card" data-category="bread"><img src="breads.webp"><h3>Bukë Shtëpie</h3><p>€0.50</p><button onclick="addToCart('Bukë Shtëpie', 0.50)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="baugette.avif"><h3>Baguette</h3><p>€0.80</p><button onclick="addToCart('Baguette', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="buka integrale.webp"><h3>Bukë e Zezë</h3><p>€0.70</p><button onclick="addToCart('Bukë e Zezë', 0.70)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="simit.png"><h3>Simite</h3><p>€1.00</p><button onclick="addToCart('Simite', 1.00)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="buk me fara.jpg"><h3>Bukë me Fara</h3><p>€1.10</p><button onclick="addToCart('Bukë me Fara', 1.10)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="buka-e-misrit-1234-752x482.webp"><h3>Bukë Misri</h3><p>€0.60</p><button onclick="addToCart('Bukë Misri', 0.60)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="kifle.jpg"><h3>Kifle</h3><p>€0.30</p><button onclick="addToCart('Kifle', 0.30)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="krosant.webp"><h3>Crossiant</h3><p>€1.50</p><button onclick="addToCart('Crossiant', 1.50)">Shto</button></div>
+        <div class="product-card" data-category="bread"><img src="toast.webp"><h3>Tost Bukë</h3><p>€1.20</p><button onclick="addToCart('Tost Bukë', 1.20)">Shto</button></div>
+
+        <div class="product-card" data-category="sweets"><img src="milka.jpg"><h3>Milka</h3><p>€1.60</p><button onclick="addToCart('Milka', 1.60)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="snickers.png"><h3>Snickers</h3><p>€0.80</p><button onclick="addToCart('Snickers', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="kinder.jpg"><h3>Kinder</h3><p>€1.50</p><button onclick="addToCart('Kinder', 1.50)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="mars.jpg"><h3>Mars Bar</h3><p>€0.80</p><button onclick="addToCart('Mars', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="twix.webp"><h3>Twix</h3><p>€0.80</p><button onclick="addToCart('Twix', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="toblerone.jfif"><h3>Toblerone</h3><p>€2.50</p><button onclick="addToCart('Toblerone', 2.50)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="bounty.webp"><h3>Bounty</h3><p>€0.80</p><button onclick="addToCart('Bounty', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="dubai_chocolate.webp"><h3>Qokollatë Dubai</h3><p>€1.80</p><button onclick="addToCart('Qokollatë Dubai', 1.80)">Shto</button></div>
+        <div class="product-card" data-category="sweets"><img src="nutella.jfif"><h3>Nutella</h3><p>€3.50</p><button onclick="addToCart('Nutella', 3.50)">Shto</button></div>
+
+        <div class="product-card" data-category="milk"><img src="vita.jpg"><h3>Qumësht Vita</h3><p>€1.40</p><button onclick="addToCart('Qumësht Vita', 1.40)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="jogurt.webp"><h3>Jogurt Mu</h3><p>€1.10</p><button onclick="addToCart('Jogurt Mu', 1.10)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="ajran.jpg"><h3>Ajran</h3><p>€0.80</p><button onclick="addToCart('Ajran', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="kefir.webp"><h3>Kefir</h3><p>€1.50</p><button onclick="addToCart('Kefir', 1.50)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="pack_vache_de_paris_533x.webp"><h3>Djath i Bardh</h3><p>€2.50</p><button onclick="addToCart('Djath i Bardh', 2.50)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="schmand.webp"><h3>Schmand</h3><p>€0.90</p><button onclick="addToCart('Schmand', 0.90)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="jogurt frutash.webp"><h3>Jogurt Frutash</h3><p>€0.80</p><button onclick="addToCart('Jogurt Frutash', 0.60)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="butter.jpg"><h3>Gjalpë</h3><p>€3.20</p><button onclick="addToCart('Gjalpë', 3.20)">Shto</button></div>
+        <div class="product-card" data-category="milk"><img src="djath sharri.png"><h3>Djath Sharri</h3><p>€7.90</p><button onclick="addToCart('Djath Sharri', 7.90)">Shto</button></div>
+
+        <div class="product-card" data-category="drinks"><img src="cola.webp"><h3>Coca Cola</h3><p>€1.30</p><button onclick="addToCart('Coca Cola', 1.30)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="fanta.jfif"><h3>Fanta</h3><p>€1.30</p><button onclick="addToCart('Fanta', 1.30)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="rugov.webp"><h3>Ujë Rugove</h3><p>€0.40</p><button onclick="addToCart('Uje Rugove', 0.40)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="redbull.jpeg"><h3>Red Bull</h3><p>€1.50</p><button onclick="addToCart('Red Bull', 1.50)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="schweps.avif"><h3>Schweppes</h3><p>€1.40</p><button onclick="addToCart('Schweppes', 1.40)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="sola.webp"><h3>Ice Tea</h3><p>€1.00</p><button onclick="addToCart('Ice Tea', 1.00)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="golden eagle.webp"><h3>Golden Eagle</h3><p>€0.50</p><button onclick="addToCart('Golden Eagle', 0.50)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="go plus.jfif"><h3>Go+</h3><p>€0.45</p><button onclick="addToCart('Go+', 0.45)">Shto</button></div>
+        <div class="product-card" data-category="drinks"><img src="glina.jpg"><h3>Ujë i Gazuar</h3><p>€0.40</p><button onclick="addToCart('Uje Gazuar', 0.40)">Shto</button></div>
+
+        <div class="product-card" data-category="chips"><img src="lays.webp"><h3>Lay's Classic</h3><p>€1.00</p><button onclick="addToCart('Lays Classic', 1.00)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="pringles.webp"><h3>Pringles</h3><p>€2.50</p><button onclick="addToCart('Pringles', 2.50)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="doritos.webp"><h3>Doritos</h3><p>€1.20</p><button onclick="addToCart('Doritos', 1.20)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="patos.webp"><h3>Patos</h3><p>€1.50</p><button onclick="addToCart('Patos', 1.50)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="chipsy.webp"><h3>Chipsy</h3><p>€0.80</p><button onclick="addToCart('Chipsy', 0.80)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="frispy.webp"><h3>Frispy</h3><p>€0.30</p><button onclick="addToCart('Frispy', 0.30)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="chio.webp"><h3>Chio</h3><p>€1.90</p><button onclick="addToCart('Chio', 1.90)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="cheetos.webp"><h3>Cheetos</h3><p>€0.70</p><button onclick="addToCart('Cheetos', 0.70)">Shto</button></div>
+        <div class="product-card" data-category="chips"><img src="vipa.jpg"><h3>Vipa Sweet Pepper</h3><p>€0.35</p><button onclick="addToCart('Vipa Sweet Pepper', 0.35)">Shto</button></div>
+
+        <div class="product-card" data-category="detergent"><img src="ariel.webp"><h3>Ariel Pods</h3><p>€7.50</p><button onclick="addToCart('Ariel', 7.50)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="fairy.webp"><h3>Fairy</h3><p>€1.60</p><button onclick="addToCart('Fairy', 1.60)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="dove.webp"><h3>Dove Sapun</h3><p>€0.90</p><button onclick="addToCart('Dove', 0.90)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="head and shoulders.webp"><h3>Head and Shoulders</h3><p>€3.50</p><button onclick="addToCart('Head and Shoulders', 3.50)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="domestos.jfif"><h3>Domestos</h3><p>€2.20</p><button onclick="addToCart('Domestos', 2.20)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="colgate.webp"><h3>Colgate</h3><p>€1.80</p><button onclick="addToCart('Colgate', 1.80)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="toilet paper.jfif"><h3>Leter Higjien</h3><p>€2.80</p><button onclick="addToCart('Leter Higjien', 2.80)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="lenor.webp"><h3>Lenor</h3><p>€4.50</p><button onclick="addToCart('Lenor', 4.50)">Shto</button></div>
+        <div class="product-card" data-category="detergent"><img src="liquid.jfif"><h3>Sapun Leng</h3><p>€1.20</p><button onclick="addToCart('Sapun Leng', 1.20)">Shto</button></div>
+
+    </div>
+</section>
+
+<section class="container" id="cart">
+    <div class="cart-box">
+        <h2>🛒 Shporta Juaj</h2>
+        <ul id="cartItems"></ul>
+        <div id="bonusMsg" style="color: green; font-weight: bold; margin: 10px 0;"></div>
+        <div class="cart-footer">
+            <p>Total: <strong>€<span id="total">0.00</span></strong></p>
+            <div class="cart-btns">
+                <button class="buy-btn" onclick="checkout()">Checkout</button>
+                <button class="del-btn" onclick="clearCart()">Pastro</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="location">
+    <h2>📍 Lokacioni Ynë</h2>
+    <div class="map-container">
+       <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d2789.5498594116953!2d20.72050298590278!3d42.20535730152677!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1770430132333!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<div id="receiptModal" class="modal">
+    <div class="modal-content">
+        <h3>🧾 Fatura Digjitale</h3>
+        <div id="receiptBody"></div>
+        <button onclick="closeReceipt()" style="background:var(--main); color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; margin-top:20px;">Mbyll & Pastro</button>
+    </div>
+</div>
+
+<script src="projekti final.js"></script>
+</body>
+</html>
